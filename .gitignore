@@ -1,0 +1,31 @@
+# Node.js dependencies (cài lại trên máy mới bằng `npm install`)
+node_modules/
+npm-debug.log*
+
+# Python virtual environments & cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Dữ liệu đầu vào, đầu ra và tệp tạm từng dự án (KHÔNG đẩy tài liệu nội bộ lên GitHub)
+working/inputs/*
+!working/inputs/.gitkeep
+working/outputs/*
+!working/outputs/.gitkeep
+working/runtimes/*
+!working/runtimes/.gitkeep
+
+# Tệp tạm của Microsoft Office & Hệ điều hành
+~$*.docx
+~$*.pptx
+~$*.xlsx
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Môi trường & log
+.env
+.env.*
+*.log
