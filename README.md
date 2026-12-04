@@ -17,6 +17,7 @@ Khác với cách sinh slide đại trà dễ sai trọng tâm và mang “mùi 
 | **`pdf`** *(Anthropic)* | Đọc văn bản & trích xuất bảng biểu chính xác (`pdfplumber`), gộp/tách/xoay, đóng dấu chìm (*watermark*), đặt mật khẩu bảo vệ PDF & hướng dẫn OCR bản scan. |
 | **`canvas-design`** *(Anthropic)* | Thiết kế đồ họa tĩnh thẩm mỹ cao (`.png`/`.pdf` + kho `canvas-fonts/`): tạo ảnh bìa slide/giáo trình, thumbnail video E-learning, poster truyền thông & phôi chứng nhận *(lưu ý chọn font hỗ trợ đầy đủ dấu tiếng Việt)*. |
 | **`explainer-video-skills`** *(iart-ai)* | Bộ **05 skills sản xuất video bài giảng E-learning** (`explainer-video`, `diagram-animation`, `whiteboard-animation`, `isometric-animation`, `wrapped-video`): viết kịch bản lời thoại, hoạt họa sơ đồ xuất hiện từng bước, đồng bộ giọng đọc & phụ đề `.srt`, xuất MP4 Full HD. |
+| **`elearning-quiz`** | Sinh bộ câu hỏi trắc nghiệm E-learning JSON chuẩn 03 cấp độ (*In-Video Checkpoint* gắn mốc `time_seconds`/`rewind_time_seconds`, Cụm kiến thức, Cuối khóa) và kiểm định qua `quiz_engine.py`. |
 
 ---
 
@@ -41,6 +42,7 @@ ai-slide-maker/
 │       ├── whiteboard-animation/         # Hoạt họa vẽ bảng trắng giải thích khái niệm
 │       ├── isometric-animation/          # Hoạt họa khối tầng 2.5D
 │       ├── wrapped-video/                # Tổng kết dữ liệu dạng video ngắn
+│       ├── elearning-quiz/               # Sinh & kiểm định trắc nghiệm video E-learning (JSON 3 cấp)
 │       └── slide-builder/                # Skill quy trình phân tích → chốt đề cương → dựng slide → QA
 ├── scripts/
 │   ├── extract_inputs.py                 # Trích xuất .docx/.pdf/.xlsx trong working/inputs/
