@@ -30,6 +30,7 @@ Skill này kết hợp quy trình **đồng sáng tạo & duyệt đề cương 
      ```
      Kết quả lưu tại `working/runtimes/extracted/`.
    - Nếu người dùng không có tài liệu sẵn mà chỉ đưa chủ đề/yêu cầu trực tiếp (ví dụ *"Soạn slide Bài 1: Giới thiệu Java"*), tiếp nhận trực tiếp yêu cầu đó.
+   - Nếu có tệp hình ảnh nhận diện thương hiệu (`logo.*`, banner, con dấu…), ghi nhận để chuẩn hóa định dạng và tích hợp đồng bộ vào Slide, Word và các ấn phẩm đồ họa/video.
 2. Tóm tắt ngắn gọn những gì Agent đã hiểu từ tài liệu/yêu cầu; chỉ ra các điểm còn thiếu, chưa rõ hoặc mâu thuẫn (nếu có).
 
 ---
@@ -71,7 +72,15 @@ Luôn đọc và tuân thủ đầy đủ `.agents/skills/pptx/SKILL.md`. Viết
    - **Chu trình sư phạm 03 bước cho mọi đơn vị kiến thức**: Khi thiết kế bài giảng và học liệu đi kèm, luôn dẫn dắt theo logic: **(1) Kiến thức nền tảng chuẩn xác về chuyên môn** (giải thích rõ khái niệm gốc trước khi sang kỹ thuật nâng cao — ví dụ: hiểu rõ *Prompt là gì & nguyên tắc viết Prompt tốt* trước khi vào công thức 5 thành phần) → **(2) Ví dụ minh họa cụ thể sát thực tiễn** → **(3) Bài tập tình huống / Phiếu thực hành có hướng dẫn từng bước & Câu hỏi ôn luyện củng cố**.
    - **Không đưa nhãn quản trị nội bộ khó hiểu lên mặt slide**: Tránh gắn các nhãn kỹ thuật quản lý đào tạo như `(Bắt buộc)`, mã số năng lực rời rạc (`1.2, 5.3*`, `[M1–1.2]`) lên bìa hoặc tiêu đề slide người học nếu không có ngữ cảnh giải thích rõ; các mã phân loại quản trị chỉ đặt trong **Speaker Notes**, giáo án hoặc ngân hàng câu hỏi.
    - **Thuật ngữ nhất quán & chú thích rõ ràng**: Sử dụng thống nhất một hệ thuật ngữ xuyên suốt bài giảng; mọi thuật ngữ tiếng Anh viết tắt (`AI`, `ML`, `DL`, `GenAI`, `OKR`, `KPI`, `Prompt`, `Dashboard`…) phải có chú thích tiếng Việt rõ nghĩa ngay khi xuất hiện.
-4. **An toàn dữ liệu & Ghi chú diễn giả**:
+4. **Logo & Nhận diện thương hiệu (khi `working/inputs/` có `logo.*`)**:
+   - **Kiểm tra định dạng thật & chuẩn hóa**: Luôn kiểm tra định dạng nhị phân thực tế và vùng biên trong suốt bằng `Pillow`/`sharp` trước khi chèn. Nếu tệp là `WEBP` đội lốt `.png` hoặc có viền trong suốt thừa, phải chuyển sang **PNG chuẩn đã cắt sát viền** lưu tại `working/runtimes/logo_clean.png` (nâng độ phân giải ≥ 400px nếu nguồn nhỏ) và luôn khóa đúng **tỷ lệ khung hình gốc** (tuyệt đối không kéo giãn/bóp méo).
+   - **Bố trí trên Slide PowerPoint** *(đặt trong `defineSlideMaster`, không dán thủ công từng trang)*:
+     - **Slide nền tối (`COVER_DARK`, `SECTION_DARK`)**: Đặt góc **trên–phải** (hoặc trên–trái đồng bộ với tiêu đề). Nếu logo chứa chữ hoặc chi tiết màu tối, **bắt buộc** đặt trên một khung đệm trắng bo góc sạch (`white rounded badge`) có khoảng trống an toàn xung quanh để đảm bảo tương phản.
+     - **Slide nền sáng (`CONTENT_LIGHT`, `PRACTICE_LIGHT`)**: Đặt trực tiếp dạng PNG nền trong suốt ở góc **dưới–trái chân trang** (chiều cao khoảng `0.38"–0.44"`), dịch dòng văn bản chân trang sang phải và giữ góc trên–phải thông thoáng cho tiêu đề/nhãn mục.
+   - **Bố trí đồng bộ trên các ấn phẩm khác**:
+     - **Tài liệu Word (`.docx`)**: Đặt logo kích thước lớn hơn ở đầu **Trang bìa** (căn giữa hoặc góc trên–trái kèm tên đơn vị) và bản thu nhỏ trong **Header góc trên–trái** từ trang 2 trở đi (không lặp dày đặc gây rối mắt).
+     - **Ấn phẩm đồ họa tĩnh (`canvas-design`: bìa, poster, thumbnail)** & **Video E-learning**: Đặt góc **trên–phải** (hoặc dưới–phải tùy bố cục), luôn giữ khoảng trống an toàn ≥ 20% kích thước logo, dùng badge sáng khi nền tối, và tránh vùng 15% đáy màn hình dành cho phụ đề video.
+5. **An toàn dữ liệu & Ghi chú diễn giả**:
    - Không đưa dữ liệu cá nhân thật hay thông tin bảo mật chưa được phép công khai vào ví dụ minh họa.
    - Bổ sung `slide.addNotes("...")` phù hợp với yêu cầu của người dùng.
 
