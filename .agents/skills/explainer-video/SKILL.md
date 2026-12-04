@@ -41,6 +41,7 @@ Abstract mechanisms land when mapped to something the viewer already knows. Choo
 - Pick a metaphor from the viewer's world (a queue, a thermostat, an assembly line), not the engineering domain.
 - One metaphor per video; reuse it for both the visual grammar and the VO wording.
 - Test it: if the analogy needs its own explanation, it's the wrong one.
+- **Natural phrasing (avoid repetitive stock openers):** Vary transition phrases naturally across scenes — never repeat the same mechanical opener (e.g., *"Hãy liên tưởng..."* / *"Think of it like..."*) on every beat; alternate smoothly (*"Nói một cách gần gũi..."*, *"Hình dung đơn giản thế này..."*, *"Trong công việc hằng ngày, anh chị sẽ thấy..."*).
 
 ### Pacing per beat
 
