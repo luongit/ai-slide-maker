@@ -1,12 +1,12 @@
 # AI Slide Maker (`ai-slide-maker`)
 
-> **Trợ lý AI Agent đóng gói trọn bộ kỹ năng văn phòng (`pptx`, `docx`, `xlsx`, `pdf`) và quy trình `slide-builder` giúp bạn biến tài liệu hoặc ý tưởng thành Bộ Slide PowerPoint (`.pptx`) cùng tài liệu đi kèm đẹp, chuẩn cấu trúc và không lỗi định dạng — áp dụng cho mọi chủ đề: bài giảng chuyên môn (Java, Photoshop, AI…), đào tạo, báo cáo số liệu hay thuyết trình dự án.**
+> **Trợ lý AI Agent đóng gói trọn bộ kỹ năng văn phòng & đồ họa (`pptx`, `docx`, `xlsx`, `pdf`, `canvas-design`) cùng quy trình `slide-builder` giúp bạn biến tài liệu hoặc ý tưởng thành Bộ Slide PowerPoint (`.pptx`), tài liệu đi kèm và ấn phẩm bìa/poster/thumbnail đẹp, chuẩn cấu trúc — áp dụng cho mọi chủ đề: bài giảng chuyên môn (Java, Photoshop, AI…), đào tạo, báo cáo số liệu hay thuyết trình dự án.**
 
 Khác với cách sinh slide đại trà dễ sai trọng tâm và mang “mùi slide AI”, **`ai-slide-maker`** đóng gói sẵn quy trình làm việc cộng tác chặt chẽ giữa **người dùng và AI Agent**: Agent đọc hiểu tài liệu (`.docx`, `.pdf`, `.xlsx`) → trao đổi hỏi đáp xác định đúng đối tượng & mục tiêu → thống nhất **đề cương nội dung** qua nhiều vòng duyệt → dựng slide chuẩn PowerPoint Theme → kiểm định XML tự động trước khi bàn giao.
 
 ---
 
-## 1. Bộ 05 kỹ năng (Agent Skills) tích hợp sẵn
+## 1. Bộ 06 kỹ năng (Agent Skills) tích hợp sẵn
 
 | Skill trong `.agents/skills/` | Khả năng chính |
 |---|---|
@@ -15,6 +15,7 @@ Khác với cách sinh slide đại trà dễ sai trọng tâm và mang “mùi 
 | **`docx`** *(Anthropic)* | Tạo tài liệu Word chuyên nghiệp (`docx-js`, mục lục tự động, bảng chuẩn DXA), chỉnh sửa sâu OOXML (Track Changes, Comments) và kiểm định `validate.py`. |
 | **`xlsx`** *(Anthropic)* | Tạo & xử lý bảng tính Excel (`openpyxl`), bảng thống kê công thức động (`SUM`, `COUNTIFS`…), chuẩn hóa định dạng tài chính/báo cáo & đọc dữ liệu đầu vào `.xlsx`. |
 | **`pdf`** *(Anthropic)* | Đọc văn bản & trích xuất bảng biểu chính xác (`pdfplumber`), gộp/tách/xoay, đóng dấu chìm (*watermark*), đặt mật khẩu bảo vệ PDF & hướng dẫn OCR bản scan. |
+| **`canvas-design`** *(Anthropic)* | Thiết kế đồ họa tĩnh thẩm mỹ cao (`.png`/`.pdf` + kho `canvas-fonts/`): tạo ảnh bìa slide/giáo trình, thumbnail video E-learning, poster truyền thông & phôi chứng nhận *(lưu ý chọn font hỗ trợ đầy đủ dấu tiếng Việt)*. |
 
 ---
 
@@ -33,6 +34,7 @@ ai-slide-maker/
 │       ├── docx/                         # Skill Word (từ anthropics/skills)
 │       ├── xlsx/                         # Skill Excel (từ anthropics/skills)
 │       ├── pdf/                          # Skill PDF (từ anthropics/skills)
+│       ├── canvas-design/                # Skill thiết kế đồ họa bìa/poster/thumbnail (từ anthropics/skills)
 │       └── slide-builder/                # Skill quy trình phân tích → chốt đề cương → dựng slide → QA
 ├── scripts/
 │   ├── extract_inputs.py                 # Trích xuất .docx/.pdf/.xlsx trong working/inputs/
@@ -86,7 +88,7 @@ pip install -r requirements.txt
 - Nếu chưa có tài liệu sẵn, bạn có thể nhập trực tiếp chủ đề muốn soạn cho AI Agent.
 
 ### Bước 2. Trao đổi & Duyệt đề cương cùng AI Agent
-Mở thư mục `ai-slide-maker` bằng **Antigravity** (hoặc Claude Code / Codex) — Agent sẽ tự động nạp `AGENTS.md` và bộ 05 skill trong `.agents/skills/`.
+Mở thư mục `ai-slide-maker` bằng **Antigravity** (hoặc Claude Code / Codex) — Agent sẽ tự động nạp `AGENTS.md` và bộ 06 skill trong `.agents/skills/`.
 
 Một vài ví dụ yêu cầu mở đầu bạn có thể dùng ngay:
 
@@ -124,5 +126,5 @@ python scripts/md_to_docx.py <input.md> <output.docx> "Tiêu đề chân trang"
 
 ## 6. Ghi nhận & Bản quyền
 
-- Các skill nền `.agents/skills/pptx/`, `.agents/skills/docx/`, `.agents/skills/xlsx/`, `.agents/skills/pdf/` được tích hợp từ kho mã nguồn mở [anthropics/skills](https://github.com/anthropics/skills); giữ nguyên toàn bộ tệp điều khoản bản quyền `LICENSE.txt` trong từng thư mục skill.
+- Các skill nền `.agents/skills/pptx/`, `.agents/skills/docx/`, `.agents/skills/xlsx/`, `.agents/skills/pdf/`, `.agents/skills/canvas-design/` được tích hợp từ kho mã nguồn mở [anthropics/skills](https://github.com/anthropics/skills); giữ nguyên toàn bộ tệp điều khoản bản quyền `LICENSE.txt` trong từng thư mục skill.
 - Quy trình cộng tác, skill `slide-builder`, bộ script tiện ích và hướng dẫn trong dự án được đóng gói để tái sử dụng thuận tiện cho mọi người dùng làm việc cùng AI Agent.

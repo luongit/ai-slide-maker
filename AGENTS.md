@@ -13,6 +13,7 @@ Tệp này quy định cấu trúc thư mục và quy trình làm việc chuẩn
 | `.agents/skills/docx/` | Skill gốc của Anthropic tạo, sửa sâu (Track Changes/Comments) & kiểm định Word (`.docx`) | Kích hoạt khi tạo mới hoặc chỉnh sửa sâu tệp Word (giáo trình, đề cương, kịch bản, phiếu thực hành). |
 | `.agents/skills/xlsx/` | Skill gốc của Anthropic xử lý bảng tính Excel (`.xlsx`) có công thức & định dạng chuẩn | Kích hoạt khi xử lý số liệu, ngân hàng câu hỏi, bảng thống kê, báo giá Excel. |
 | `.agents/skills/pdf/` | Skill gốc của Anthropic đọc bảng biểu/OCR, gộp/tách, watermark & bảo mật PDF (`.pdf`) | Kích hoạt khi trích xuất bảng phức tạp từ PDF, xử lý PDF scan hoặc đóng dấu/bảo mật PDF. |
+| `.agents/skills/canvas-design/` | Skill gốc của Anthropic thiết kế đồ họa tĩnh (`.png`/`.pdf`: bìa slide, bìa giáo trình, poster, thumbnail video) | Kích hoạt khi cần tạo ấn phẩm đồ họa thẩm mỹ cao; với tiếng Việt cần ưu tiên font hỗ trợ đủ dấu Unicode. |
 | `.agents/skills/slide-builder/` | Skill đóng gói quy trình phân tích → hỏi đáp chốt đề cương → dựng slide → QA | **Kích hoạt bắt buộc** khi người dùng yêu cầu tạo hoặc hoàn thiện slide. |
 | `scripts/` | Công cụ dùng chung (`extract_inputs.py`, `qa_pptx.py`, `md_to_docx.py`) | Gọi trực tiếp từ dòng lệnh trong quá trình làm việc. |
 
@@ -30,7 +31,7 @@ Tệp này quy định cấu trúc thư mục và quy trình làm việc chuẩn
 
 1. **Đọc kỹ skill liên quan trước khi làm**:
    - Tạo slide: đọc `.agents/skills/slide-builder/SKILL.md` và `.agents/skills/pptx/SKILL.md`.
-   - Làm việc với `.docx` / `.xlsx` / `.pdf`: đọc thêm `SKILL.md` tương ứng trong `.agents/skills/`.
+   - Làm việc với `.docx` / `.xlsx` / `.pdf` / thiết kế đồ họa tĩnh (`.png`/`.pdf`): đọc thêm `SKILL.md` tương ứng trong `.agents/skills/`.
 2. **Đọc hiểu & rà soát tài liệu đầu vào**:
    - Nếu `working/inputs/` có tài liệu (`.docx`, `.pdf`, `.xlsx`, `.md`, `.txt`), chạy `python scripts/extract_inputs.py` để trích xuất toàn bộ nội dung (gồm cả bảng biểu) sang `working/runtimes/extracted/`.
    - Nếu người dùng chỉ mô tả chủ đề trực tiếp bằng lời, tiếp nhận và phân tích ngay yêu cầu đó.
@@ -41,7 +42,7 @@ Tệp này quy định cấu trúc thư mục và quy trình làm việc chuẩn
    - Đề xuất **Đề cương nội dung chi tiết từng phần/từng slide** để người dùng góp ý, chỉnh sửa **qua nhiều vòng nếu cần** cho đến khi người dùng xác nhận chốt nội dung.
 4. **Dựng sản phẩm thành phẩm chuẩn kỹ thuật**:
    - **Slide (`.pptx`)**: Viết script Node.js lưu trong `working/runtimes/` dùng `pptxgenjs` + `LAYOUT_WIDE` (`13.333" × 7.5"`), `defineSlideMaster`, `SchemeColor`, bảng màu phù hợp riêng với chủ đề, icon vector (`react-icons` + `sharp` 256px PNG), biểu đồ native (`addChart` khi có dữ liệu số), và áp bảng màu Theme qua `.agents/skills/pptx/scripts/apply_theme.js`. **Tuyệt đối không** dùng đường gạch chân dưới tiêu đề, không dùng thanh màu trang trí cạnh thẻ/mép slide.
-   - **Word (`.docx`) / Excel (`.xlsx`) / PDF (`.pdf`)** *(khi có yêu cầu)*: Tuân thủ quy chuẩn của từng skill (`docx-js` + `validate.py`, `openpyxl` dùng công thức động thay vì điền số cứng, `pdfplumber`/`pypdf`).
+   - **Word (`.docx`) / Excel (`.xlsx`) / PDF (`.pdf`) / Đồ họa tĩnh (`.png`/`.pdf`)** *(khi có yêu cầu)*: Tuân thủ quy chuẩn của từng skill (`docx-js` + `validate.py`, `openpyxl` dùng công thức động thay vì điền số cứng, `pdfplumber`/`pypdf`, và với `canvas-design` dùng font hỗ trợ đầy đủ dấu tiếng Việt khi thiết kế bìa/poster/thumbnail).
 5. **Kiểm định chất lượng tự động (bắt buộc PASS trước khi bàn giao)**:
    - Với `.pptx`: chạy `python scripts/qa_pptx.py <đường_dẫn_file.pptx>` → chỉ bàn giao khi đạt **`All validations PASSED!`**, `0` hình tràn lề, `0` chữ mẫu sót (`TODO`, `lorem`) và đã xử lý hộp chữ có nguy cơ tràn.
    - Với `.docx`: chạy `python .agents/skills/docx/scripts/office/validate.py <đường_dẫn_file.docx>` → đạt **`All validations PASSED!`**.
