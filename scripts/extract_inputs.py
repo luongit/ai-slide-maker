@@ -1,4 +1,4 @@
-"""Extract text and tables from all .docx and .pdf files in working/inputs/ into working/runtimes/extracted/."""
+"""Extract text and tables from .docx, .pdf, .xlsx, .md, and .txt files in working/inputs/ into working/runtimes/extracted/."""
 import sys
 from pathlib import Path
 from docx import Document
@@ -8,6 +8,16 @@ from docx.oxml.table import CT_Tbl
 from docx.table import _Cell, Table
 from docx.text.paragraph import Paragraph
 from pypdf import PdfReader
+
+try:
+    import pdfplumber
+except ImportError:
+    pdfplumber = None
+
+try:
+    import openpyxl
+except ImportError:
+    openpyxl = None
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_DIR = ROOT / "working" / "inputs"
@@ -59,16 +69,52 @@ def dump_docx(path: Path, out_path: Path):
 
 
 def dump_pdf(path: Path, out_path: Path):
-    reader = PdfReader(str(path))
-    lines = [f"# FILE: {path.name} (Pages: {len(reader.pages)})\n"]
+    lines = []
     total_chars = 0
-    for i, page in enumerate(reader.pages):
-        txt = page.extract_text() or ""
-        total_chars += len(txt.strip())
-        lines.append(f"\n=== PAGE {i + 1} (chars={len(txt.strip())}) ===")
-        lines.append(txt)
+    if pdfplumber is not None:
+        with pdfplumber.open(str(path)) as pdf:
+            lines.append(f"# FILE: {path.name} (Pages: {len(pdf.pages)}, engine: pdfplumber)\n")
+            for i, page in enumerate(pdf.pages):
+                txt = page.extract_text() or ""
+                total_chars += len(txt.strip())
+                lines.append(f"\n=== PAGE {i + 1} (chars={len(txt.strip())}) ===")
+                lines.append(txt)
+                tables = page.extract_tables() or []
+                for ti, tbl in enumerate(tables, 1):
+                    lines.append(f"\n--- PAGE {i + 1} TABLE {ti} ---")
+                    for ri, row in enumerate(tbl):
+                        cells = [(c or "").replace("\n", " ").strip() for c in row]
+                        lines.append(f"R{ri:02d}: " + " | ".join(cells))
+                    lines.append(f"--- END PAGE {i + 1} TABLE {ti} ---")
+            n_pages = len(pdf.pages)
+    else:
+        reader = PdfReader(str(path))
+        n_pages = len(reader.pages)
+        lines.append(f"# FILE: {path.name} (Pages: {n_pages}, engine: pypdf)\n")
+        for i, page in enumerate(reader.pages):
+            txt = page.extract_text() or ""
+            total_chars += len(txt.strip())
+            lines.append(f"\n=== PAGE {i + 1} (chars={len(txt.strip())}) ===")
+            lines.append(txt)
     out_path.write_text("\n".join(lines), encoding="utf-8")
-    print(f"[PDF ] {path.name} -> {out_path.relative_to(ROOT)} (pages={len(reader.pages)}, chars={total_chars})")
+    print(f"[PDF ] {path.name} -> {out_path.relative_to(ROOT)} (pages={n_pages}, chars={total_chars})")
+
+
+def dump_xlsx(path: Path, out_path: Path):
+    if openpyxl is None:
+        print(f"[SKIP] {path.name} (install openpyxl to extract .xlsx)")
+        return
+    wb = openpyxl.load_workbook(str(path), data_only=True)
+    lines = [f"# FILE: {path.name} (Sheets: {', '.join(wb.sheetnames)})\n"]
+    for name in wb.sheetnames:
+        ws = wb[name]
+        lines.append(f"\n=== SHEET: {name} ({ws.max_row}x{ws.max_column}) ===")
+        for ri, row in enumerate(ws.iter_rows(values_only=True)):
+            if any(v is not None and str(v).strip() != "" for v in row):
+                vals = [str(v).replace("\n", " ").strip() if v is not None else "" for v in row]
+                lines.append(f"R{ri:02d}: " + " | ".join(vals))
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"[XLSX] {path.name} -> {out_path.relative_to(ROOT)} ({len(wb.sheetnames)} sheets)")
 
 
 def main():
@@ -78,7 +124,7 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     files = sorted(f for f in INPUT_DIR.iterdir() if f.is_file() and not f.name.startswith(".") and not f.name.startswith("~$"))
     if not files:
-        print("No input files found in working/inputs/. Please add .docx, .pdf, .md, or .txt files.")
+        print("No input files found in working/inputs/. Please add .docx, .pdf, .xlsx, .md, or .txt files.")
         return
     for idx, f in enumerate(files, 1):
         stem = f"{idx:02d}_{f.stem[:40]}"
@@ -87,6 +133,8 @@ def main():
             dump_docx(f, OUT_DIR / f"{stem}.txt")
         elif ext == ".pdf":
             dump_pdf(f, OUT_DIR / f"{stem}.txt")
+        elif ext == ".xlsx":
+            dump_xlsx(f, OUT_DIR / f"{stem}.txt")
         elif ext in {".md", ".txt"}:
             out_path = OUT_DIR / f"{stem}.txt"
             out_path.write_text(f.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
