@@ -51,17 +51,8 @@ ai-slide-maker/
 └── working/
     ├── inputs/                           # [BỎ QUA KHI PUSH] Thả tài liệu nguồn tại đây (nếu có)
     ├── outputs/                          # [BỎ QUA KHI PUSH] Nhận slide .pptx & tài liệu thành phẩm
-    └── runtimes/                         # [BỎ QUA KHI PUSH] Tệp tạm & script trung gian
+    └── runtimes/                         # Tệp tạm & script trung gian
 ```
-
-### Mục đẩy lên GitHub vs. Mục tự động bỏ qua (`.gitignore`)
-
-| Nhóm tệp | Đẩy lên GitHub? | Ghi chú |
-|---|---|---|
-| `AGENTS.md`, `README.md`, `.gitignore`, `.agents/skills/*`, `scripts/*`, `package.json`, `package-lock.json`, `requirements.txt`, `working/*/.gitkeep` | **CÓ** | Đóng gói toàn bộ kỹ năng, quy trình và công cụ để bất kỳ máy mới nào chạy lại đạt chất lượng y hệt. |
-| `node_modules/`, `__pycache__/`, `.venv/` | **KHÔNG** | Cài lại tự động trên máy mới bằng `npm install` và `pip install -r requirements.txt`. |
-| `working/inputs/*`, `working/outputs/*`, `working/runtimes/*` *(trừ `.gitkeep`)* | **KHÔNG** | Giữ kho Git gọn nhẹ và bảo mật tài liệu riêng của từng người dùng/dự án. |
-| `~$*.docx`, `~$*.pptx`, `~$*.xlsx`, `.env`, `*.log` | **KHÔNG** | Tệp tạm Office và cấu hình cá nhân. |
 
 ---
 
@@ -96,7 +87,7 @@ pip install -r requirements.txt
 - Nếu chưa có tài liệu sẵn, bạn có thể nhập trực tiếp chủ đề muốn soạn cho AI Agent.
 
 ### Bước 2. Trao đổi & Duyệt đề cương cùng AI Agent
-Mở thư mục `ai-slide-maker` bằng **Antigravity** (hoặc Claude Code / Codex) — Agent sẽ tự động nạp `AGENTS.md` và bộ 06 skill trong `.agents/skills/`.
+Mở thư mục `ai-slide-maker` bằng **Antigravity** (hoặc Claude Code / Codex) — Agent sẽ tự động nạp `AGENTS.md` và toàn bộ bộ kỹ năng trong `.agents/skills/`.
 
 Một vài ví dụ yêu cầu mở đầu bạn có thể dùng ngay:
 
