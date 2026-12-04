@@ -62,7 +62,14 @@ Luôn đọc và tuân thủ đầy đủ `.agents/skills/pptx/SKILL.md`. Viết
    - Chọn **bảng màu phù hợp với chủ đề** (không dùng cùng 1 màu xanh đơn điệu cho mọi ngành) và ghi Theme vào XML bằng `.agents/skills/pptx/scripts/apply_theme.js`.
    - **Motif nhất quán & chống “mùi slide AI”**: dùng thẻ bo góc (`roundRect`) + icon vector tròn sắc nét (`react-icons` → `sharp` 256px PNG), đa dạng bố cục giữa các slide liên tiếp (2 cột, 3 cột, lưới 2×2/2×3, bảng so sánh, quy trình, thẻ Trước/Sau, biểu đồ native `addChart` khi có số liệu).
    - **Cấm tuyệt đối**: không kẻ đường gạch chân dưới tiêu đề; không thêm thanh màu trang trí dọc/ngang cạnh thẻ; không gõ ký tự `•` thủ công trong danh sách (dùng `bullet: true` + `breakLine: true`).
-3. **An toàn dữ liệu & Ghi chú diễn giả**:
+3. **Chuẩn văn phong sư phạm & Tính thuần nhất nội dung trên Slide (BẮT BUỘC)**:
+   - **Văn phong sư phạm chuẩn mực**: Sử dụng ngôn ngữ rõ ràng, chính xác, trang trọng, giàu tính giáo dục và phù hợp với đối tượng người học. **Tuyệt đối tránh** ngôn ngữ khẩu ngữ, tiếng lóng, cách xưng hô suồng sã hoặc cảm thán thiếu chuẩn mực (ví dụ: không dùng *"sếp"*, *"nhé"*, *"chém gió"*, *"dán thẳng lên"*, *"rất mượt"*… → thay bằng *"lãnh đạo"*, *"tự suy diễn thông tin"*, *"nhập trực tiếp"*, *"diễn đạt trôi chảy"*…).
+   - **Tuyệt đối không đưa nội dung ngoài bài giảng (Zero Meta-talk)**:
+     - **Không tự nhắc về quá trình AI/công cụ tạo ra chính bộ slide đó** (ví dụ: không viết *"Chính bộ slide hôm nay được tạo bằng Agent Skill..."*, không đưa tên tệp nháp, mã phiên bản kỹ thuật hay câu bình luận hậu trường lên mặt slide).
+     - **Không trộn ghi chú điều phối của giảng viên vào nội dung chiếu cho học viên**: mọi lưu ý quản lý giờ giấc, kịch bản gọi học viên, nhắc lịch hành chính nội bộ chỉ đặt trong **Speaker Notes** (`slide.addNotes`) hoặc tệp kịch bản riêng.
+     - Mọi câu chữ, bảng biểu, hình ảnh, ví dụ trên mỗi slide đều phải phục vụ **trực tiếp mục tiêu học tập** của chuyên đề — cắt bỏ mọi chi tiết thừa không gắn với kiến thức hoặc kỹ năng người học cần đạt.
+   - **Thuật ngữ nhất quán & chú thích rõ ràng**: Sử dụng thống nhất một hệ thuật ngữ xuyên suốt bài giảng; mọi thuật ngữ tiếng Anh viết tắt (`AI`, `ML`, `DL`, `GenAI`, `OKR`, `KPI`, `Prompt`, `Dashboard`…) phải có chú thích tiếng Việt rõ nghĩa ngay khi xuất hiện.
+4. **An toàn dữ liệu & Ghi chú diễn giả**:
    - Không đưa dữ liệu cá nhân thật hay thông tin bảo mật chưa được phép công khai vào ví dụ minh họa.
    - Bổ sung `slide.addNotes("...")` phù hợp với yêu cầu của người dùng.
 
